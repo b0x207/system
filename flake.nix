@@ -19,11 +19,6 @@
       flake = false;
     };
 
-    nixpkgs-patch-tzdata = {
-      url = "https://github.com/NixOS/nixpkgs/pull/582577.diff";
-      flake = false;
-    };
-
     nixpkgs-patch-hunspell = {
       url = "path:./nixpkgs-patches/hunspell.patch";
       flake = false;
