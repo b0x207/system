@@ -27,7 +27,6 @@
       self.nixosModules.dev-tools
       self.nixosModules.pika-backup
       self.nixosModules.multimedia-tools
-      self.nixosModules.homelab
       self.nixosModules.iphone
       self.nixosModules.disk-tools
       self.nixosModules.matrix-client
