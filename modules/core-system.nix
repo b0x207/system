@@ -35,6 +35,7 @@
       unixtools.xxd
       coreutils-full
       usbutils
+      pwgen
     ];
 
     # More extensive system documentation
