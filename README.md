@@ -50,6 +50,7 @@ This is mostly documentation for myself.
 - Package Problems:
   - Packages don't respect `NIX_BUILD_CORES`
       - [x] `firmware-manager`
+      - [ ] `dart` buildPhase
       - [ ] `jetbrains-jdk-jcef-21.0.9-b`
       - [ ] `python3.13-django-5.2.12`
       - [ ] `rapidocr-onnxruntime`

@@ -72,6 +72,7 @@
           self.homeModules.kopuz
           self.homeModules.subtui
           self.homeModules.remmina
+          self.homeModules.bitwarden
         ];
       };
       useUserPackages = true;
