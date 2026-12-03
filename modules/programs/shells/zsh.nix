@@ -17,6 +17,8 @@
 
         # alias pix="pinix --pix-command nix --pix-log-history 0 --pix-record /tmp/pix.log"
 
+        alias y="yazi"
+
         #if [[ ! -n $DISPLAY ]] && uwsm check may-start && uwsm select; then
         #  exec uwsm start default
         #fi
