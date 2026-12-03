@@ -73,6 +73,7 @@
           self.homeModules.subtui
           self.homeModules.remmina
           self.homeModules.bitwarden
+          self.homeModules.yazi
         ];
       };
       useUserPackages = true;
