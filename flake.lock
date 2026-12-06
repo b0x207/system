@@ -885,6 +885,18 @@
       },
       "parent": []
     },
+    "nixpkgs-patch-nodejs": {
+      "flake": false,
+      "locked": {
+        "path": "./nixpkgs-patches/nodejs.patch",
+        "type": "path"
+      },
+      "original": {
+        "path": "./nixpkgs-patches/nodejs.patch",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs-patcher": {
       "locked": {
         "path": "./inputs/nixpkgs-patcher",
@@ -1064,6 +1076,7 @@
         "nixpkgs-patch-fprintd": "nixpkgs-patch-fprintd",
         "nixpkgs-patch-hunspell": "nixpkgs-patch-hunspell",
         "nixpkgs-patch-libtirpc": "nixpkgs-patch-libtirpc",
+        "nixpkgs-patch-nodejs": "nixpkgs-patch-nodejs",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nur": "nur",
         "todo-tree": "todo-tree",
