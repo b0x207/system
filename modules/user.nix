@@ -74,6 +74,7 @@
           self.homeModules.remmina
           self.homeModules.bitwarden
           self.homeModules.yazi
+          self.homeModules.dino-xmpp
         ];
       };
       useUserPackages = true;
