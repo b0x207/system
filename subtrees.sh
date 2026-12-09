@@ -25,6 +25,7 @@
 # changes will occur to a given subtree.
 #
 # For quiet execution, specify `-q`.
+set -e -o pipefail
 
 git_root=$(git rev-parse --show-toplevel)
 spec_file="$git_root/.gitsubtrees"
@@ -99,6 +100,8 @@ parse_line() {
 
 # Prints the current sha of the subtree specified at path $1
 get_subtree_current_sha() {
+  log "Getting subtree sha for $1" 2>&3 >&3
+
   blame_commit=$(git log -n 1 --pretty="format:%H" "$1")
 
   # Merge commits take the form of: Merge commit '<sha>' as '<subtree dir>'
@@ -110,6 +113,7 @@ get_subtree_current_sha() {
 
 process_subtree() {
   dir="$1"
+  abs_dir=$(realpath -- "$dir")
   repo="$2"
   sha="$3"
 
@@ -121,23 +125,23 @@ process_subtree() {
 
   # Ensure that a matching remote exists and is properly configured
   if git remote get-url "$dir" >/dev/null 2>&1; then
-    git remote set-url $git_flags "$dir" "$repo"
+    git remote set-url "$dir" "$repo"
   else
     log "Adding remote \"$dir\" for \"$repo\""
-    git remote add $git_flags "$dir" "$repo"
+    git remote add "$dir" "$repo"
   fi
 
   if [ ! -d "$dir" ]; then
     log "Initializing subtree $dir from $repo at commit $sha"
     git subtree add $git_flags --prefix="$dir" "$dir" "$sha" --squash 2>&3 >&3
   else
-    current=$(get_subtree_current_sha "$dir")
+    current=$(get_subtree_current_sha "$abs_dir")
 
     if [ "$sha" == "$current" ]; then
       log "Skipping $dir @ $current"
     else
       log "Updating subtree $dir from $repo with $current..$sha"
-      git subtree pull $git_flags --prefix="$dir" "$dir" "$sha" --squash 2>&3 >&3
+      git subtree pull $git_flags --prefix="$dir" "$dir" "$sha" --squash
     fi
   fi
 
