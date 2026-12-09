@@ -13,10 +13,11 @@
           keepRecentTokens = 20000;
           reserveTokens = 16384;
         };
-        defaultModel = "Flint";
+        defaultModel = "qwen4";
         defaultProvider = "faesten";
         defaultThinkingLevel = "medium";
         enabledModels = [
+          "qwen4"
           "Qwen 3.8 27B"
           "Flint"
         ];
@@ -39,6 +40,10 @@
           baseUrl = "http://faesten:8081/v1";
 
           models = [
+            {
+              id = "qwen4";
+              reasoning = true;
+            }
             {
               id = "Qwen 3.8 27B";
               reasoning = true;
