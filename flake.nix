@@ -31,10 +31,6 @@
       url = "path:./nixpkgs-patches/cpio.patch";
       flake = false;
     };
-    nixpkgs-patch-fprintd = {
-      url = "path:./nixpkgs-patches/fprintd.patch";
-      flake = false;
-    };
     nixpkgs-patch-nodejs = {
       url = "path:./nixpkgs-patches/nodejs.patch";
       flake = false;
