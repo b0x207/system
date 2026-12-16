@@ -816,7 +816,7 @@
     "nixpkgs-patch-bmake": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-5Wzqv8LWZplnsz4JDFZNYr9xQ+mEh7GQ0wRVclszlXw=",
+        "narHash": "sha256-Uy/+sdgA3Wmqm82y3gdfxw+J1D4TQcWsG6h0tjx3z7M=",
         "type": "file",
         "url": "https://github.com/NixOS/nixpkgs/pull/515225.diff"
       },
