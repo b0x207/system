@@ -89,17 +89,9 @@
 
       environment.variables.NIXPKGS_ALLOW_UNFREE = if config.nixpkgs.config.allowUnfree then "1" else "0";
 
-      # I already run nix builds with a limited number of jobs. Instead, let's just for a CPU
-      # affinity for p-cores only
-      systemd.services.nix-daemon.serviceConfig = {
-        # If not arrowlake, then this system must be a skylake or coffee lake CPU which both
-        # predate Intel's switch to a heterogeneous core architecture. Thus, we'll just allocate 8
-        # cores as a sensible default.
-        CPUAffinity = if hostArch == "arrowlake" then "0-15" else "0-7";
-
-        # To avoid OOM and other terrible problems, force aggressive swapping past this limit
-        MemoryHigh = if hostArch == "arrowlake" then "20G" else "40G";
-      };
+      # To avoid OOM and other terrible problems, force aggressive swapping past this limit
+      systemd.services.nix-daemon.serviceConfig.MemoryHigh =
+        if hostArch == "arrowlake" then "20G" else "40G";
 
       services.nixseparatedebuginfod2.enable = true;
 
