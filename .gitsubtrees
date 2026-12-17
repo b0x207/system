@@ -1,6 +1,6 @@
 [inputs/nixpkgs]
 repo = https://github.com/nixos/nixpkgs
-sha = dbaa3cd017689b25b77c33159b6bed67818c92d3
+sha = b87e3e77ad1906fff9d492fce06ff242b50f696a
 
 [inputs/nixpkgs-patcher]
 repo = https://github.com/gepbird/nixpkgs-patcher
