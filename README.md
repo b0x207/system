@@ -1,6 +1,6 @@
 # My System Configuration
 
-A collection of scripts, dotfiles, a NixOS configuration, and custom packages.
+A collection of scripts, dotfiles, NixOS hosts, and custom packages.
 
 ## Tooling
 
