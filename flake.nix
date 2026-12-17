@@ -80,7 +80,7 @@
     };
 
     nh = {
-      url = "github:b0x207/nh";
+      url = "github:nix-community/nh/v4.5.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
