@@ -167,6 +167,10 @@
                   files = "";
                   entry = "${pkgs.lib.getExe config.formatter}";
                   excludes = [ "inputs" ];
+
+                  # Fixes caching problem
+                  # TRACK: numtide/treefmt#478
+                  require_serial = true;
                 };
               };
             };
