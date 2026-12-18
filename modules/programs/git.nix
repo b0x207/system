@@ -30,6 +30,10 @@
       signing = {
         format = "ssh";
         key = "~/.ssh/id_ed25519";
+        # For when forgejo and github add support
+        # TRACK: https://github.com/orgs/community/discussions/214623
+        # TRACK: https://codeberg.org/forgejo/forgejo/pulls/15521
+        # key = "~/.ssh/id_mldsa44_ed25519";
         signByDefault = true;
       };
       includes = [
