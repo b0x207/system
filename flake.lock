@@ -862,6 +862,18 @@
       },
       "parent": []
     },
+    "nixpkgs-patch-ladybird": {
+      "flake": false,
+      "locked": {
+        "path": "./nixpkgs-patches/latest-ladybird.patch",
+        "type": "path"
+      },
+      "original": {
+        "path": "./nixpkgs-patches/latest-ladybird.patch",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs-patch-libtirpc": {
       "flake": false,
       "locked": {
@@ -1063,6 +1075,7 @@
         "nixpkgs-patch-cpio": "nixpkgs-patch-cpio",
         "nixpkgs-patch-fix-gnufpt-mirror": "nixpkgs-patch-fix-gnufpt-mirror",
         "nixpkgs-patch-hunspell": "nixpkgs-patch-hunspell",
+        "nixpkgs-patch-ladybird": "nixpkgs-patch-ladybird",
         "nixpkgs-patch-libtirpc": "nixpkgs-patch-libtirpc",
         "nixpkgs-patch-nodejs": "nixpkgs-patch-nodejs",
         "nixpkgs-patcher": "nixpkgs-patcher",

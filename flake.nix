@@ -19,6 +19,13 @@
       flake = false;
     };
 
+    # To get the latest ladybird
+    # TRACK: https://github.com/NixOS/nixpkgs/pull/584562
+    nixpkgs-patch-ladybird = {
+      url = "path:./nixpkgs-patches/latest-ladybird.patch";
+      flake = false;
+    };
+
     nixpkgs-patch-hunspell = {
       url = "path:./nixpkgs-patches/hunspell.patch";
       flake = false;

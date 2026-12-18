@@ -27,6 +27,7 @@
       self.nixosModules.iphone
       self.nixosModules.disk-tools
       self.nixosModules.matrix-client
+      self.nixosModules.ladybird
 
       self.nixosModules.hyprland
       self.nixosModules.theme
