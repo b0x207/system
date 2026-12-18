@@ -62,27 +62,14 @@
       self.nixosModules.networking
       self.nixosModules.nix-config
       self.nixosModules.firmware
+      self.nixosModules.kernel
+      self.nixosModules.bootloader
     ];
 
     specialArgs = inputs;
   };
 
   flake.nixosModules.desktop-config = { ... }: {
-    boot.loader = {
-      efi = {
-        canTouchEfiVariables = true;
-      };
-      limine = {
-        enable = true;
-        efiInstallAsRemovable = true;
-        extraEntries = ''
-          /Windows
-            protocol: efi
-            path: uuid(a9a567e8-a803-4627-9a22-65ee168da73f):/EFI/Microsoft/Boot/bootmgfw.efi
-        '';
-      };
-    };
-
     # TODO: quick fix
     services.openssh.enable = true;
 
@@ -113,7 +100,6 @@
   flake.nixosModules.desktop-hw =
     {
       config,
-      pkgs,
       lib,
       ...
     }:
@@ -131,7 +117,6 @@
         "kvm-intel"
       ];
       boot.extraModulePackages = [ ];
-      boot.kernelPackages = pkgs.linuxPackages_latest;
       hardware.enableRedistributableFirmware = true;
       boot.kernel.sysctl."vm.swappiness" = 5;
 

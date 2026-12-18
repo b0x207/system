@@ -6,7 +6,7 @@
       };
       limine = {
         enable = true;
-        efiInstallAsRemovable = pkgs.lib.mkIf config.networking.hostName == "dekstop";
+        efiInstallAsRemovable = pkgs.lib.mkIf (config.networking.hostName == "desktop") true;
         panicOnChecksumMismatch = true;
 
         style = {
