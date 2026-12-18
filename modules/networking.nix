@@ -27,25 +27,22 @@
     };
 
     # Disabled till needed
-    /*
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        nssmdns6 = true;
-        openFirewall = true;
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      nssmdns6 = true;
+      openFirewall = true;
 
-        settings = {
-          publish = {
-            disable-publishing = false;
-            disable-user-service-publishing = false;
-            publish-addresses = true;
-            addresses = true;
-            domain = true;
-            hinfo = true;
-            workstation = true;
-          };
+      settings = {
+        publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+          publish-domain = true;
+          publish-hinfo = true;
+          publish-workstation = true;
         };
       };
-    */
+    };
   };
 }
