@@ -31,6 +31,7 @@
 
       self.nixosModules.hyprland
       self.nixosModules.theme
+      self.nixosModules.openrgb
       self.nixosModules.dictionary
       self.nixosModules.email
       self.nixosModules.file-manager
