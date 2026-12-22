@@ -1,14 +1,14 @@
-From 849b425d4ac9fec22d8e73b3fd4c881d467289a0 Mon Sep 17 00:00:00 2001
+From 498f9f13685ce5aff98e3812eee65b5d93eb07ed Mon Sep 17 00:00:00 2001
 From: Aiden Schembri <aidsch0605@outlook.com>
-Date: Wed, 16 Dec 2026 15:54:07 +0100
-Subject: [PATCH 1/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.0
+Date: Thu, 17 Dec 2026 19:50:51 +0100
+Subject: [PATCH 1/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
 
 ---
  .../by-name/la/ladybird/llvm-libc-headers.nix |  42 +++
- pkgs/by-name/la/ladybird/package.nix          | 161 +++++-----
+ pkgs/by-name/la/ladybird/package.nix          | 176 +++++-----
  .../ladybird/{ => patches}/darwin-build.patch |  60 ++--
  .../ladybird/patches/linux-native-egl.patch   | 301 ++++++++++++++++++
- 4 files changed, 463 insertions(+), 101 deletions(-)
+ 4 files changed, 477 insertions(+), 102 deletions(-)
  create mode 100644 pkgs/by-name/la/ladybird/llvm-libc-headers.nix
  rename pkgs/by-name/la/ladybird/{ => patches}/darwin-build.patch (57%)
  create mode 100644 pkgs/by-name/la/ladybird/patches/linux-native-egl.patch
@@ -62,7 +62,7 @@ index 00000000000000..728dc5dff62461
 +  };
 +})
 diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 07e4e593016059..bbd00a6a60a40a 100644
+index 07e4e593016059..e84e1eaaa4b8ba 100644
 --- a/pkgs/by-name/la/ladybird/package.nix
 +++ b/pkgs/by-name/la/ladybird/package.nix
 @@ -2,8 +2,10 @@
@@ -133,7 +133,7 @@ index 07e4e593016059..bbd00a6a60a40a 100644
  stdenv.mkDerivation (finalAttrs: {
    pname = "ladybird";
 -  version = "0-unstable-2026-11-01";
-+  version = "2026.51.0";
++  version = "2026.51.1";
  
    src = fetchFromGitHub {
      owner = "LadybirdBrowser";
@@ -141,7 +141,7 @@ index 07e4e593016059..bbd00a6a60a40a 100644
 -    rev = "7ec8a4e31c2690dbede396ca5abee52c5050d895";
 -    hash = "sha256-DMmHl2bV4aucB8BU9K3IHC/0ecF+JTyQpeqGj6aGWnw=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-LXj0ipQOIpgOIVewkpCys1iheZoD6otwR3o81KGeWVw=";
++    hash = "sha256-Ac3KOQnUo/GSKXvHJyPtemluhCwthe8ITep2wKbmaCk=";
 +    nativeBuildInputs = [ gitMinimal ];
 +    # Keep the commit shown in About Ladybird when building from an archive.
 +    postFetch = ''
@@ -155,7 +155,7 @@ index 07e4e593016059..bbd00a6a60a40a 100644
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs) pname version src;
 -    hash = "sha256-o4MoxCSyhKp8jtkyTnTgue0JvVbBqGQshb9+UvppICg=";
-+    hash = "sha256-gb7OlRlzT3rS6rQuqbagK0TcCAAtEBc+d6jcbq5nrBw=";
++    hash = "sha256-DzmkMwYNeZ8KUkL4DN6BF22PyLUsczhOOKZ8xmRo7yM=";
    };
  
 -  patches = lib.optionals stdenv.hostPlatform.isDarwin [
@@ -312,7 +312,7 @@ index 07e4e593016059..bbd00a6a60a40a 100644
      qt6Packages.qtwayland
      vulkan-headers
      vulkan-loader
-@@ -221,38 +253,41 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -221,68 +253,66 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    cmakeFlags = [
@@ -339,13 +339,26 @@ index 07e4e593016059..bbd00a6a60a40a 100644
 -  # ld: [...]/libGL.so.1: error adding symbols: DSO missing from command line
 -  # https://github.com/LadybirdBrowser/ladybird/issues/371#issuecomment-2616415434
 -  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-lGL " + "-lfontconfig";
--
++  # WebDriver depends on the browser and its helpers, but skips the standalone utilities.
++  ninjaFlags = [ "WebDriver" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    cmake --install . --component ladybird_Runtime
++    ${lib.optionalString stdenv.hostPlatform.isLinux "cmake --install . --component ladybird_Freedesktop"}
++
++    runHook postInstall
++  '';
+ 
    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
      mkdir -p $out/Applications $out/bin
      mv $out/bundle/Ladybird.app $out/Applications
 -    png2icns "$out/Applications/Ladybird.app/Contents/Resources/app_icon.icns" \
 -      ${finalAttrs.src}/UI/Icons/macos/app_icon.iconset/icon_{16x16,32x32,128x128,256x256,512x512,512x512@2x}.png
 -    makeWrapper "$out/Applications/Ladybird.app/Contents/MacOS/Ladybird" "$out/bin/Ladybird"
++    # CMake installs the shared libraries after assembling the app bundle.
++    mv "$out/lib" "$out/Applications/Ladybird.app/Contents/lib"
 +    makeWrapper "$out/Applications/Ladybird.app/Contents/MacOS/ladybird" "$out/bin/ladybird"
    '';
  
@@ -368,8 +381,9 @@ index 07e4e593016059..bbd00a6a60a40a 100644
        "$out/Applications/Ladybird.app"
    '';
  
-@@ -260,29 +295,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # On linux we end up wrapping some non-Qt apps, like headless-browser.
+-  # Only Ladybird and WebContent need wrapped, if Qt is enabled.
+-  # On linux we end up wrapping some non-Qt apps, like headless-browser.
++  # The macOS bundle has its own launcher above.
    dontWrapQtApps = stdenv.hostPlatform.isDarwin;
  
 -  passthru.tests = {
@@ -400,7 +414,7 @@ index 07e4e593016059..bbd00a6a60a40a 100644
  
    meta = {
      description = "Browser using the SerenityOS LibWeb engine with a Qt GUI";
-@@ -298,6 +315,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -298,6 +328,6 @@ stdenv.mkDerivation (finalAttrs: {
        "aarch64-linux"
        "aarch64-darwin"
      ];
@@ -827,9 +841,9 @@ index 00000000000000..98f59195e94ef7
 + if (WIN32)
 +     # What a new process is passed is only reachable through what ntdll exports.
 
-From ceb91d92b62131041cfedadfab0ab33d95050e24 Mon Sep 17 00:00:00 2001
+From b205ec810deeff5e041fc4493493d6d66482c62e Mon Sep 17 00:00:00 2001
 From: Aiden Schembri <aidsch0605@outlook.com>
-Date: Wed, 16 Dec 2026 17:42:11 +0100
+Date: Thu, 17 Dec 2026 19:50:54 +0100
 Subject: [PATCH 2/2] nixosTests.ladybird: add WebGL rendering regression test
  and fix ordering of tests
 
