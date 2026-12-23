@@ -25,7 +25,7 @@ autocmd("PackChanged", {
         end
 
         local on_exit = function(obj)
-            if not obj.code == 0 then
+            if obj.code ~= 0 then
                 vim.notify("Failed to run build command!\n" .. obj.stdout .. "\n" .. obj.stderr)
             end
         end
