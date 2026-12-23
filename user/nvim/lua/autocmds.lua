@@ -2,11 +2,11 @@ local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 
 -- Highlight yanked text
-local highlight_group = augroup("YankHighlight", { clear = true })
-autocmd("TextYankPost", {
+local highlight_group = augroup("YankPutHighlight", { clear = true })
+autocmd({"TextYankPost", "TextPutPost"}, {
     pattern = "*",
     callback = function()
-        vim.highlight.on_yank({ timeout = 170 })
+        vim.hl.hl_op({ timeout = 170 })
     end,
     group = highlight_group,
 })
