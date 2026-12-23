@@ -48,6 +48,7 @@
       self.nixosModules.grimblast
 
       self.nixosModules.user
+      self.nixosModules.wakeonlan
       self.nixosModules.attic
       # self.nixosModules.fstrim
       self.nixosModules.keyd
