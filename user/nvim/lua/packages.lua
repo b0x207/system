@@ -5,7 +5,6 @@ vim.pack.add({
     "https://github.com/lukas-reineke/indent-blankline.nvim",
     "https://github.com/nvim-mini/mini.pick",
     "https://github.com/nvim-mini/mini.extra",
-    -- "https://github.com/wakatime/vim-wakatime",
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
     "https://github.com/rebelot/terminal.nvim",
     "https://github.com/Bekaboo/deadcolumn.nvim",
