@@ -36,6 +36,7 @@
       coreutils-full
       usbutils
       pwgen
+      pciutils
     ];
 
     # More extensive system documentation
