@@ -30,10 +30,6 @@
       url = "path:./nixpkgs-patches/hunspell.patch";
       flake = false;
     };
-    nixpkgs-patch-libtirpc = {
-      url = "path:./nixpkgs-patches/libtirpc.patch";
-      flake = false;
-    };
     nixpkgs-patch-cpio = {
       url = "path:./nixpkgs-patches/cpio.patch";
       flake = false;
