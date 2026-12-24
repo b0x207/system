@@ -57,3 +57,10 @@ hl.on("window.title", function (w)
         hl.dispatch(hl.dsp.window.resize({ x = 1300, y = 950, window = w }))
     end
 end)
+
+-- Mouse speed
+hl.device({
+    name = "logitech-usb-ps/2-optical-mouse",
+    sensitivity = 1.0,
+    accel_profile = "flat",
+})
