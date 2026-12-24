@@ -114,6 +114,7 @@
     boot.kernelModules = [
       "kvm-intel"
       "usbmon"
+      "xe"
     ];
     boot.extraModulePackages = [ ];
     hardware.enableRedistributableFirmware = true;
