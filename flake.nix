@@ -139,7 +139,10 @@
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
               config.packages.pre-commit
-              nixd
+              (nixd.override {
+                # See ./modules/overlays/compile-fixes/nixd.nix
+                llvmPackages = llvmPackages_21;
+              })
               vulnix
             ];
 
