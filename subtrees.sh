@@ -141,7 +141,7 @@ process_subtree() {
       log "Skipping $dir @ $current"
     else
       log "Updating subtree $dir from $repo with $current..$sha"
-      git subtree pull $git_flags --prefix="$dir" "$dir" "$sha" --squash
+      git subtree pull $git_flags --prefix="$dir" "$dir" "$sha" --squash -S
     fi
   fi
 
