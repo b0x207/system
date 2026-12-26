@@ -886,6 +886,18 @@
       },
       "parent": []
     },
+    "nixpkgs-patch-sphinx": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-HvwcJoWi8cwJsS/yXu03uUpQO4XLt3RvBDN+mBjJ9Ng=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607275.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607275.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "path": "./inputs/nixpkgs-patcher",
@@ -1065,6 +1077,7 @@
         "nixpkgs-patch-hunspell": "nixpkgs-patch-hunspell",
         "nixpkgs-patch-ladybird": "nixpkgs-patch-ladybird",
         "nixpkgs-patch-nodejs": "nixpkgs-patch-nodejs",
+        "nixpkgs-patch-sphinx": "nixpkgs-patch-sphinx",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nur": "nur",
         "todo-tree": "todo-tree",

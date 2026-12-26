@@ -19,6 +19,11 @@
       flake = false;
     };
 
+    nixpkgs-patch-sphinx = {
+      url = "https://github.com/NixOS/nixpkgs/pull/607275.diff";
+      flake = false;
+    };
+
     # To get the latest ladybird
     # TRACK: https://github.com/NixOS/nixpkgs/pull/584562
     nixpkgs-patch-ladybird = {
