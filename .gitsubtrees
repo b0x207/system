@@ -1,7 +1,0 @@
-[inputs/nixpkgs]
-repo = https://github.com/nixos/nixpkgs
-sha = 6303457f2fb12eb269851596f8f82b0a5997de1d
-
-[inputs/nixpkgs-patcher]
-repo = https://github.com/gepbird/nixpkgs-patcher
-sha = e5f4b45fb4f0fc81dae025c173648cccbefca569
