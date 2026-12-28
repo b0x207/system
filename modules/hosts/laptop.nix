@@ -114,7 +114,6 @@
     boot.kernelModules = [
       "kvm-intel"
       "usbmon"
-      "xe"
     ];
     boot.extraModulePackages = [ ];
     hardware.enableRedistributableFirmware = true;
@@ -124,11 +123,6 @@
     #   "zswap.compressor=lz4"
     #   "zswap.max_pool_percent=20"
     #   "zswap.shrinker_enabled=1"
-    # ];
-    # boot.blacklistedKernelModules = [ "i915" ];
-    # boot.kernelParams = [
-    #   "i915.force_probe=!"
-    #   "xe.force_probe=*"
     # ];
 
     boot.tmp.cleanOnBoot = true;
