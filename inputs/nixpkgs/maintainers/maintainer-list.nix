@@ -11531,12 +11531,6 @@
     githubId = 9850776;
     name = "Hans-Jörg Schurr";
   };
-  happy-river = {
-    email = "happyriver93@runbox.com";
-    github = "happy-river";
-    githubId = 54728477;
-    name = "Happy River";
-  };
   happyalu = {
     email = "alok@parlikar.com";
     github = "happyalu";
@@ -16716,6 +16710,12 @@
     githubId = 16354815;
     name = "Taran Lynn";
   };
+  LambdaBytes = {
+    email = "acf981@protonmail.com";
+    github = "LambdaBytes";
+    githubId = 284417835;
+    name = "Antonio Cotos";
+  };
   lammermann = {
     email = "k.o.b.e.r@web.de";
     github = "lammermann";
@@ -17681,6 +17681,12 @@
     github = "lrewega";
     githubId = 639066;
     name = "Luke Rewega";
+  };
+  LRFLEW = {
+    name = "LRFLEW";
+    github = "LRFLEW";
+    githubId = 607715;
+    email = "nixpkgs@lrflew.com";
   };
   lriesebos = {
     name = "Leon Riesebos";
@@ -26299,6 +26305,12 @@
     githubId = 1942810;
     name = "Christian Ulrich";
   };
+  rozodru = {
+    email = "rozodru@andmc.ca";
+    github = "rozoandmc";
+    githubId = 223504707;
+    name = "Andrew McManus";
+  };
   rpearce = {
     email = "me@robertwpearce.com";
     github = "rpearce";
@@ -33278,6 +33290,11 @@
     github = "yash-garg";
     githubId = 33605526;
     name = "Yash Garg";
+  };
+  yasunori0418 = {
+    github = "yasunori0418";
+    githubId = 74786563;
+    name = "yasunori0418";
   };
   yavko = {
     name = "Yavor Kolev";
