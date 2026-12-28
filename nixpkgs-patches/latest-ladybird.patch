@@ -1,7 +1,7 @@
-From 498f9f13685ce5aff98e3812eee65b5d93eb07ed Mon Sep 17 00:00:00 2001
+From c43d11a5a40ffe1ae7d8ab6a93fd214c1ad5685c Mon Sep 17 00:00:00 2001
 From: Aiden Schembri <aidsch0605@outlook.com>
-Date: Thu, 17 Dec 2026 19:50:51 +0100
-Subject: [PATCH 1/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
+Date: Mon, 21 Dec 2026 12:38:14 +0100
+Subject: [PATCH 1/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.2
 
 ---
  .../by-name/la/ladybird/llvm-libc-headers.nix |  42 +++
@@ -62,7 +62,7 @@ index 00000000000000..728dc5dff62461
 +  };
 +})
 diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 07e4e593016059..e84e1eaaa4b8ba 100644
+index 07e4e593016059..67f05304c39d38 100644
 --- a/pkgs/by-name/la/ladybird/package.nix
 +++ b/pkgs/by-name/la/ladybird/package.nix
 @@ -2,8 +2,10 @@
@@ -133,7 +133,7 @@ index 07e4e593016059..e84e1eaaa4b8ba 100644
  stdenv.mkDerivation (finalAttrs: {
    pname = "ladybird";
 -  version = "0-unstable-2026-11-01";
-+  version = "2026.51.1";
++  version = "2026.51.2";
  
    src = fetchFromGitHub {
      owner = "LadybirdBrowser";
@@ -141,7 +141,7 @@ index 07e4e593016059..e84e1eaaa4b8ba 100644
 -    rev = "7ec8a4e31c2690dbede396ca5abee52c5050d895";
 -    hash = "sha256-DMmHl2bV4aucB8BU9K3IHC/0ecF+JTyQpeqGj6aGWnw=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-Ac3KOQnUo/GSKXvHJyPtemluhCwthe8ITep2wKbmaCk=";
++    hash = "sha256-OFtNmkiUWCUa8Kaqp8zrjJGU4IXoEevhOw8EABirjkQ=";
 +    nativeBuildInputs = [ gitMinimal ];
 +    # Keep the commit shown in About Ladybird when building from an archive.
 +    postFetch = ''
@@ -841,9 +841,9 @@ index 00000000000000..98f59195e94ef7
 + if (WIN32)
 +     # What a new process is passed is only reachable through what ntdll exports.
 
-From b205ec810deeff5e041fc4493493d6d66482c62e Mon Sep 17 00:00:00 2001
+From d86b8672c45acbac5313adb2173d79a30583d7d3 Mon Sep 17 00:00:00 2001
 From: Aiden Schembri <aidsch0605@outlook.com>
-Date: Thu, 17 Dec 2026 19:50:54 +0100
+Date: Mon, 21 Dec 2026 12:38:21 +0100
 Subject: [PATCH 2/2] nixosTests.ladybird: add WebGL rendering regression test
  and fix ordering of tests
 
