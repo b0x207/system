@@ -84,7 +84,6 @@
           self.overlays.libjpeg_turbo
           self.overlays.filelock
           self.overlays.protobuf
-          self.overlays.nixd
           self.overlays.vimiv-qt
         ];
       };
