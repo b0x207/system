@@ -39,6 +39,11 @@
       flake = false;
     };
 
+    nixpkgs-patch-honor-cores-dart = {
+      url = "path:./nixpkgs-patches/honor-cores-dart.patch";
+      flake = false;
+    };
+
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     home-manager = {

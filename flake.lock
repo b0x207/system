@@ -850,6 +850,18 @@
       },
       "parent": []
     },
+    "nixpkgs-patch-honor-cores-dart": {
+      "flake": false,
+      "locked": {
+        "path": "./nixpkgs-patches/honor-cores-dart.patch",
+        "type": "path"
+      },
+      "original": {
+        "path": "./nixpkgs-patches/honor-cores-dart.patch",
+        "type": "path"
+      },
+      "parent": []
+    },
     "nixpkgs-patch-hunspell": {
       "flake": false,
       "locked": {
@@ -1062,6 +1074,7 @@
         "nixpkgs-patch-bmake": "nixpkgs-patch-bmake",
         "nixpkgs-patch-cpio": "nixpkgs-patch-cpio",
         "nixpkgs-patch-fix-gnufpt-mirror": "nixpkgs-patch-fix-gnufpt-mirror",
+        "nixpkgs-patch-honor-cores-dart": "nixpkgs-patch-honor-cores-dart",
         "nixpkgs-patch-hunspell": "nixpkgs-patch-hunspell",
         "nixpkgs-patch-ladybird": "nixpkgs-patch-ladybird",
         "nixpkgs-patch-nodejs": "nixpkgs-patch-nodejs",

@@ -1,0 +1,28 @@
+diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
+index 33194c3dc16f..ce0ee0119917 100644
+--- a/pkgs/development/compilers/dart/source/default.nix
++++ b/pkgs/development/compilers/dart/source/default.nix
+@@ -142,6 +142,7 @@ dart-bin.overrideAttrs (oldAttrs: {
+     ./gcc13.patch
+     ./zlib-not-found.patch
+     ./custom-flags.patch
++    ./honor-build-cores.patch
+   ]
+   ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
+     ./unbundle-icu.patch
+diff --git a/pkgs/development/compilers/dart/source/honor-build-cores.patch b/pkgs/development/compilers/dart/source/honor-build-cores.patch
+new file mode 100644
+index 000000000000..17df321c0385
+--- /dev/null
++++ b/pkgs/development/compilers/dart/source/honor-build-cores.patch
+@@ -0,0 +1,10 @@
++--- a/tools/build.py
+++++ b/tools/build.py
++@@ -180,6 +180,8 @@
++                 command += [('-l%s' % str(options.l))]
++         else:
++             exit(1)
+++    elif os.environ.get('NIX_BUILD_CORES'):
+++        command += ['-j%s' % os.environ['NIX_BUILD_CORES']]
++     command += targets
++     return (build_config, command, using_rbe)
