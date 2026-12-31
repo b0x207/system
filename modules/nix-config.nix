@@ -85,6 +85,7 @@
           self.overlays.filelock
           self.overlays.protobuf
           self.overlays.vimiv-qt
+          self.overlays.jsonpath-ng
         ];
       };
 
